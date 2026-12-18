@@ -20,10 +20,8 @@ def extract_features_n_labels_from_directory(directory):
     features = []
     labels = []
     for category in os.listdir(directory):
-        for i,image in enumerate(os.listdir(os.path.join(directory, category))):
-            img = Image.open(os.path.join(directory, f'cat.{i+1}.jpg')) # open image
-# why is it showing 'Image' is not defined?
-# 
+        for image in os.listdir(os.path.join(directory, category)):
+            img = Image.open(os.path.join(directory, category, image)) # open image
             img_features = img2vec.get_vec(img) # extract features
             features.append(img_features)
             labels.append(category) # append label

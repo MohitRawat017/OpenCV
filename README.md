@@ -1,80 +1,91 @@
 # OpenCV Learning Repository
 
-## Overview
-This repository contains Python implementations of various OpenCV functionalities, organized into progressive learning modules covering fundamental computer vision operations.
+Personal OpenCV practice projects: short scripts for image/video basics and
+advanced operations, plus three small end-to-end mini-projects. The repo also
+includes the sample images, videos, and image datasets used by those scripts.
 
-## Project Structure
+## Repository layout
+
+```text
+OpenCV/
+├── ReadingImageAndVideos/
+│   ├── basics/                 # read, draw, rescale, transform, contours, basic functions
+│   ├── advanced/               # color spaces, thresholding, blur, bitwise ops, masking, channels, edges
+│   └── Faces/
+│       ├── face_detect.py      # Haar cascade face detection in a video
+│       ├── face_recognition.py # empty placeholder
+│       └── face_train.py       # empty placeholder
+│       └── haar_face.xml       # Haar cascade data
+├── Projects/
+│   ├── Project1/               # HSV color detection in a live video/webcam feed
+│   ├── Project2/               # MediaPipe face detection in images and video
+│   └── Project3/               # Dog/cat image classification with img2vec-pytorch
+├── .gitignore
+└── README.md
 ```
-ReadingImageAndVideos/
-├── basics/          # Fundamental OpenCV operations
-├── advanced/        # Advanced image processing techniques
-└── faces/          # Face detection and recognition
-```
 
-## Features
+## What each project does
 
-### Basic Operations
-- **Image I/O**: Reading and displaying images
-- **Video Processing**: Video capture and frame extraction
-- **Drawing Functions**: Shapes, lines, and text overlay
-- **Image Transformations**: Rotation, scaling, and translation
-- **Contour Detection**: Object boundary identification
-- **Image Rescaling**: Resizing and aspect ratio management
+| Project | Entry point | What it demonstrates | Dependencies |
+|---|---|---|---|
+| `Projects/Project1` | `main.py`, `util.py` | Converts a BGR target color to HSV limits and masks matching pixels in the webcam/video stream | `opencv-python`, `numpy`, `Pillow` |
+| `Projects/Project2` | `main.py`, `main_img.py` | MediaPipe face detection and bounding boxes on an image or a video | `opencv-python`, `mediapipe` |
+| `Projects/Project3` | `main.py`, `main.ipynb` | Extracts CNN embeddings with `img2vec-pytorch`, tunes RandomForest/SVC/XGBoost with Optuna, and saves `best_image_classifier.pkl` | see `Projects/Project3/requirements.txt` |
 
-### Advanced Techniques
-- Color space conversions
-- Image filtering and smoothing
-- Edge detection algorithms
-- Morphological operations
+`Projects/Project3` also includes `training_set/`, `validation_set/`, and
+`test_set/` (dog/cat images). `Projects/Project2` includes sample media
+(`image.png`, `video.mp4`, `output.png`). `ReadingImageAndVideos` includes
+`image.png`, `video.mp4`, and `Faces/haar_face.xml`.
 
-### Face Processing
-- Face detection using Haar Cascades
-- Facial landmark detection
-- Real-time face tracking
+## Installation and usage
 
-## Technologies Used
-- **Language**: Python
-- **Library**: OpenCV (cv2)
-- **Environment**: Compatible with Python 3.x
-
-## Installation
+Each project has its own `requirements.txt`:
 
 ```bash
-# Install OpenCV
-pip install opencv-python
+# Basics / advanced / Faces scripts
+pip install opencv-python numpy matplotlib
 
-# For additional functionality
-pip install opencv-contrib-python
+# Project 1
+cd Projects/Project1 && pip install -r requirements.txt
+
+# Project 2
+cd Projects/Project2 && pip install -r requirements.txt
+
+# Project 3
+cd Projects/Project3 && pip install -r requirements.txt
 ```
 
-## Usage
-
-Navigate to the desired module and run the Python scripts:
+Scripts use relative paths for images, videos, CSV data, and the Haar cascade.
+Run them from the directory that contains those files, for example:
 
 ```bash
-# Example: Run basic image reading
-python ReadingImageAndVideos/basics/read.py
-
-# Example: Run contour detection
-python ReadingImageAndVideos/basics/contours.py
+cd ReadingImageAndVideos/basics && python read.py
+cd ReadingImageAndVideos/Faces && python face_detect.py
+cd Projects/Project1 && python main.py
 ```
 
-## Learning Objectives
-- Understand core OpenCV data structures and image representations
-- Master basic and advanced image processing techniques
-- Implement real-time computer vision applications
-- Work with different color spaces and image transformations
+- `Projects/Project2/main.py` accepts command-line options for image vs video
+  mode (see `--help`).
+- `Projects/Project3/main.py` expects to be run from `Projects/Project3/`
+  because it reads `./training_set` and `./test_set` and writes
+  `best_image_classifier.pkl` in the current directory.
+
+## Known issues and limitations
+
+- **Project 3 needs CUDA:** `main.py` creates `Img2Vec(cuda=True)` and runs the
+  dataset feature extraction and 50 Optuna trials at module top level, so it
+  starts training as soon as it is imported/run and fails without a CUDA GPU.
+- **Project 3 dataset size:** the committed image datasets make the clone large
+  (around 260 MB). `validation_set/` is included but not used by `main.py`.
+- **Empty placeholder files:** `ReadingImageAndVideos/Faces/face_recognition.py`
+  and `face_train.py` are 0-byte placeholders; only `face_detect.py` has code.
+- **Relative paths:** most scripts are written to run from their own folder and
+  will not find media files from the repo root.
+- **No automated tests** are included.
+- **License:** no license file is present; this is a personal learning repo.
 
 ## Requirements
+
 - Python 3.x
-- OpenCV library
-- NumPy (typically installed with OpenCV)
-
-## Future Enhancements
-- Object tracking implementations
-- Deep learning integration with OpenCV DNN module
-- Real-time video analysis projects
-- Image segmentation techniques
-
-## License
-This is a learning repository for educational purposes.
+- Packages listed per project above (`opencv-python`, `numpy`, `mediapipe`,
+  `img2vec-pytorch`, `torch`, `scikit-learn`, `optuna`, `xgboost`, etc.)
